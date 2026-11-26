@@ -19,12 +19,25 @@ class Persona {
     }
 }
  
-const personas = [
-    new Persona("Ana", 28, 60, 165, "femenino", "2"),
-    new Persona("Juan", 35, 80, 180, "masculino", "3"),
-    new Persona("María", 22, 55, 158, "femenino", "1"),
-    new Persona("Pedro", 40, 90, 175, "masculino", "4"),
+const personasDeEjemplo = [
+    { nombre: "Ana", edad: 28, peso: 60, altura: 165, sexo: "femenino", nivelActividad: "2" },
+    { nombre: "Juan", edad: 35, peso: 80, altura: 180, sexo: "masculino", nivelActividad: "3" },
+    { nombre: "María", edad: 22, peso: 55, altura: 158, sexo: "femenino", nivelActividad: "1" },
+    { nombre: "Pedro", edad: 40, peso: 90, altura: 175, sexo: "masculino", nivelActividad: "4" },
 ];
+
+const personasGuardadas = JSON.parse(localStorage.getItem("personas"));
+const datosIniciales = personasGuardadas ?? personasDeEjemplo;
+
+const personas = [];
+datosIniciales.forEach((dato) => {
+    const { nombre, edad, peso, altura, sexo, nivelActividad } = dato;
+    personas.push(new Persona(nombre, edad, peso, altura, sexo, nivelActividad));
+});
+
+function guardarPersonas() {
+    localStorage.setItem("personas", JSON.stringify(personas));
+}
 
 const formulario = document.getElementById("formPersona");
 const inputNombre = document.getElementById("nombre");
@@ -45,13 +58,7 @@ function calcularGEB(edad, peso, altura) {
     return geb;
 }
 
-const calcularGastoEnergeticoTotal = (geb, sexo) => {
-    if (sexo === "masculino") {
-        return geb + 5;
-    } else {
-        return geb - 161;
-    }
-};
+const calcularGastoEnergeticoTotal = (geb, sexo) => sexo === "masculino" ? geb + 5 : geb - 161;
 
 
 const calcularProteina = (peso) => peso * coeficienteProteina;
@@ -78,9 +85,10 @@ function calcularSegunActividadFisica(gastoEnergeticoTotal, nivelActividad) {
 }
 
 function calcularGET(persona) {
-    const geb = calcularGEB(persona.edad, persona.peso, persona.altura);
-    const gasto = calcularGastoEnergeticoTotal(geb, persona.sexo);
-    return calcularSegunActividadFisica(gasto, persona.nivelActividad);
+    const { edad, peso, altura, sexo, nivelActividad } = persona;
+    const geb = calcularGEB(edad, peso, altura);
+    const gasto = calcularGastoEnergeticoTotal(geb, sexo);
+    return calcularSegunActividadFisica(gasto, nivelActividad);
 }
 
 function calcularIMC(persona) {
@@ -198,6 +206,7 @@ function eliminarPersona(id) {
     const persona = personas.find((p) => p.id === id);
     const indice = personas.indexOf(persona);
     personas.splice(indice, 1);
+    guardarPersonas();
     actualizarVista();
     mostrarMensaje(`Se eliminó a ${persona.nombre}.`, "error");
 }
@@ -219,6 +228,7 @@ formulario.addEventListener("submit", (e) => {
 
     const nuevaPersona = new Persona(nombre, edad, peso, altura, sexo, nivelActividad);
     personas.push(nuevaPersona);
+    guardarPersonas();
     formulario.reset();
     actualizarVista();
 
@@ -226,7 +236,7 @@ formulario.addEventListener("submit", (e) => {
     if (tarjetaNueva) {
         tarjetaNueva.classList.add("resaltada");
     }
-    
+
     mostrarMensaje(
         `Se agregó a ${nuevaPersona.nombre}. Gasto Energético Total: ${calcularGET(nuevaPersona).toFixed(0)} kcal/día`,
         "exito"
