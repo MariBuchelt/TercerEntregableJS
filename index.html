@@ -14,7 +14,7 @@
     </header>
     <main class="principal">
       <aside class="panel-formulario">
-        <h2>Agregar persona</h2>
+        <h2 id="tituloFormulario">Agregar persona</h2>
         <form id="formPersona">
           <label>Nombre <input type="text" id="nombre" placeholder="Ej: Ana" /></label>
           <label>Edad <input type="number" id="edad" min="1" placeholder="años" /></label>
@@ -35,7 +35,10 @@
               <option value="4">Intensa</option>
             </select>
           </label>
-          <button type="submit" class="boton boton-primario">Agregar</button>
+          <div class="acciones">
+            <button type="submit" id="botonEnviar" class="boton boton-primario">Agregar</button>
+            <button type="button" id="botonCancelar" class="boton boton-secundario" hidden>Cancelar</button>
+          </div>
         </form>
         <ul id="erroresFormulario" class="errores"></ul>
       </aside>
