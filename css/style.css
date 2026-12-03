@@ -67,6 +67,11 @@ select {
   color: white;
 }
 
+.boton-secundario {
+  background-color: #e2e8f0;
+  color: #333;
+}
+
 .boton-peligro {
   background-color: #f8d7da;
   color: #c0392b;
@@ -97,6 +102,11 @@ select {
 .error {
   background-color: #f8d7da;
   color: #c0392b;
+}
+
+.info {
+  background-color: #e2ecf9;
+  color: #3b7dd8;
 }
 
 .estadisticas {
